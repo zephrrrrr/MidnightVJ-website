@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MIDNIGHT VJ — OUTPUT</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000;transition:opacity .5s linear}
+</style>
+</head>
+<body>
+<script>
+/* The output window. The show itself runs in a frame (index.html?output=1), so when the control page is refreshed
+   only the frame is replaced and this window stays where it is, fullscreen included.
+   The new frame starts up unseen while the old one keeps playing, picks up the old one's clock, then fades in on top. */
+let cur=null, next=null, giveUp=0, z=1;
+function load(again){
+  if(next) next.remove(); clearTimeout(giveUp);
+  const f=next=document.createElement('iframe');
+  f.allow='fullscreen'; f.style.zIndex=++z; if(cur){ f.style.opacity=0; f.style.pointerEvents='none'; } f.src='index.html?output=1'+(again?'&again=1':'');
+  document.body.appendChild(f);
+  if(cur) giveUp=setTimeout(()=>{ if(next===f){ f.remove(); next=null; } },60000);   // the new version didn't start: keep the old one
+}
+function outSync(w){ if(cur) try{ w.outClock(cur.contentWindow.outClock()); }catch(e){} }
+function outReady(w){                                        // called by the frame once it is drawing the show
+  if(!next||next.contentWindow!==w) return;
+  clearTimeout(giveUp); const old=cur; cur=next; next=null; cur.style.opacity=1; cur.style.pointerEvents='';
+  if(old) setTimeout(()=>old.remove(),600);
+  w.focus();
+}
+function link(){ try{ opener.adoptOutput(window); }catch(e){} }   // tell the refreshed control page this window is still here
+new BroadcastChannel('midnightvj').onmessage=ev=>{ if(ev.data&&ev.data.type==='refresh'){ link(); load(true); } };
+addEventListener('focus',()=>{ if(cur) cur.contentWindow.focus(); });
+load(false);
+</script>
+</body>
+</html>

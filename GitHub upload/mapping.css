@@ -1,0 +1,68 @@
+/* Projection mapping editor. Colours and fonts come from the variables in index.html. */
+#mapper{position:fixed;inset:0;z-index:20;display:none;gap:10px;padding:10px;pointer-events:none;
+  grid-template:"top top top" auto "left mid right" minmax(0,1fr) / 236px minmax(0,1fr) 272px}
+body.mapping{background:#08080d}
+body.mapping #mapper{display:grid}
+body.mapping #top,body.mapping #console,body.mapping #lightWarn{display:none}
+body.mapping.nocursor{cursor:auto}
+#mapper>*{pointer-events:auto;min-width:0}
+#mapper header{grid-area:top;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:8px 12px}
+#mapper .mt{letter-spacing:.2em;font-size:13px}
+#mapper .mt em{font-style:normal;color:var(--gold)}
+#mapper .sep{width:1px;height:22px;background:var(--stroke2)}
+#mapper .grow{flex:1}
+#mapper header label{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:11px}
+#mapper select option,#mapper select optgroup{background:#15151e;color:var(--text)}
+#mapper button:disabled{opacity:.35;cursor:default}
+#mapper button:focus-visible,#mapper select:focus-visible,#mapper input:focus-visible{outline:2px solid var(--next);outline-offset:1px}
+#mpLeft{grid-area:left;display:flex;flex-direction:column;gap:8px;padding:12px;overflow:hidden}
+#mpRight{grid-area:right;padding:12px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+#mpMid{grid-area:mid;position:relative;overflow:hidden;border-radius:var(--r)}
+#mpOv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+#mapper .sect{color:var(--mute)}
+#mapper .sect i{font-style:normal;letter-spacing:.02em;font-weight:500;color:var(--mute);margin-left:4px}
+.mpAdd{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.mpAdd .btn{padding:7px 4px;font-size:11px}
+#mpList{flex:1;min-height:60px;overflow:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.mpS{display:flex;align-items:center;gap:7px;padding:6px;border-radius:9px;border:1px solid var(--stroke);background:rgba(255,255,255,.03);cursor:pointer}
+.mpS:hover{background:rgba(255,255,255,.08)}
+.mpS.sel{border-color:var(--gold);background:rgba(255,201,74,.12)}
+.mpS.off span,.mpS.off>b{opacity:.4}
+.mpS>b{flex:none;width:20px;height:20px;border-radius:6px;color:#000;display:grid;place-items:center;font-size:11px}
+.mpS span{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mpS small{display:block;font-weight:400;font-size:10px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.mpS button{flex:none;border:0;border-radius:5px;background:rgba(255,255,255,.07);color:var(--mute);font-size:8.5px;font-weight:700;letter-spacing:.04em;padding:5px 4px;min-width:26px}
+.mpS button[data-tog=on].yes{background:var(--live);color:#002410}
+.mpS button[data-tog=lock].yes{background:var(--gold);color:#1a1200}
+#mpLooks{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#mpLooks button{height:30px;border-radius:7px;border:1px dashed var(--stroke2);background:none;color:var(--mute);font-weight:700;padding:0}
+#mpLooks button.has{border-style:solid;background:rgba(74,163,255,.2);color:#fff}
+#mpLooks button.cur{background:var(--next);color:#001428}
+#mpLooks.saving button{border:1px solid var(--gold)}
+#mapper .row{display:flex;gap:5px}
+#mapper .row .btn{flex:1 1 auto;padding:5px 6px}
+#mpEmpty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(400px,90%);text-align:center;padding:24px;border-radius:var(--r);background:rgba(12,12,20,.92);border:1px solid var(--stroke2)}
+#mpEmpty b{font-size:17px}
+#mpEmpty p{color:var(--mute);line-height:1.55;margin:8px 0 16px}
+#mpHelp{position:absolute;left:0;right:0;bottom:4px;margin:0;text-align:center;color:var(--mute);font-size:11px;pointer-events:none;text-shadow:0 1px 3px #000}
+#mpRight h4{margin:16px 0 7px;font-size:9.5px;letter-spacing:.18em;color:var(--gold)}
+#mpRight select,#mpRight input[type=text]{width:100%}
+#mpRight input[type=text]{font-weight:700;font-size:13px}
+#mpRight input[type=color]{width:100%;height:30px;margin-top:6px;padding:2px;border:1px solid var(--stroke2);border-radius:8px;background:none}
+#mpRight input[type=range]{width:100%;accent-color:var(--gold);margin:2px 0 0;display:block}
+#mpRight label{display:block;margin-top:8px;color:var(--mute);font-size:11px}
+#mpRight label>span{display:flex;justify-content:space-between;margin-bottom:3px}
+#mpRight label i{font:600 10px var(--mono);color:var(--text)}
+#mpRight label.ck{display:flex;gap:7px;align-items:center;color:var(--text)}
+#mpRight .abc{margin:0 0 6px}
+#mpRight .abc button{min-width:0;overflow:hidden}
+.abc small{display:block;font-size:9px;font-weight:500;opacity:.7;margin-top:2px;overflow:hidden;text-overflow:ellipsis}
+#mpRight .hint{margin:7px 0 0}
+#mpRight>.btn{margin-top:8px;width:100%}
+#mpRight .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg{display:flex;gap:4px;margin-top:8px}
+.seg button{flex:1;padding:6px 3px;border-radius:7px;border:1px solid var(--stroke2);background:rgba(255,255,255,.05);font-size:10.5px;font-weight:600;white-space:nowrap}
+.seg button:hover{background:rgba(255,255,255,.12)}
+.seg button.on{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.seg button.del{color:#ff9aac}
+#mapGuide{position:fixed;inset:0;width:100vw;height:100vh;z-index:10;pointer-events:none}
